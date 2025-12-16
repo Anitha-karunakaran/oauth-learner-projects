@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: keycloak-demo
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9080/realms/demo-realm
+          jwk-set-uri: http://localhost:9080/realms/demo-realm/protocol/openid-connect/certs
+      client:
+        registration:
+          keycloak:
+            client-id: spring-client
+            client-secret: ayQbW6LNHJtIk4WY60pzi3uJ5yVlRucm
+            authorization-grant-type: client_credentials
+            scope: openid
+        provider:
+          keycloak:
+            token-uri: http://localhost:9080/realms/demo-realm/protocol/openid-connect/token
+
+server:
+  port: 8081
