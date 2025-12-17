@@ -81,16 +81,17 @@ Then start the server
 ```declarative
 mvn spring-boot:run
 ```
-## Testing the OAuth Flow
+## Step 3:  Testing the OAuth Flow
 1. Get an access token from Keycloak:
    ```
-   curl -X POST http://localhost:8080/realms/demo-realm/protocol/openid-connect/token \
+   curl -X POST http://localhost:9080/realms/demo-realm/protocol/openid-connect/token \
    -H "Content-Type: application/x-www-form-urlencoded" \
    -d "client_id=spring-client" \
    -d "client_secret=YOUR_CLIENT_SECRET_HERE" \
    -d "grant_type=client_credentials"
-   This will return a JSON response with an access_token.
    ```
+   This will return a JSON response with an access_token.
+
 3. Test the endpoints
    
 - Public endpoint (no token needed):
